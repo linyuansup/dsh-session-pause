@@ -75,7 +75,7 @@
     "node": "^22.19.0 || >=24.0.0"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.host.json && tsdown",
+    "build": "node -e \"require('fs').rmSync('lib', { recursive: true, force: true })\" && tsc -p tsconfig.host.json && tsdown"
     "typecheck": "tsc -p tsconfig.json",
     "test": "vitest run",
     "prepare": "pnpm run build"
